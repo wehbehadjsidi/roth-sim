@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import List, Dict, Any
 
-from services import run_traditional_vs_roth, run_wsj_baseline
+from .services import run_traditional_vs_roth, run_wsj_baseline
 
 app = FastAPI(
     title="Roth Conversion Strategy Simulator",
