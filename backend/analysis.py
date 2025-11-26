@@ -27,9 +27,7 @@ def compute_win_probabilities(results: dict) -> pd.Series:
     Then compute the fraction of paths each strategy "wins".
     """
     names = list(results.keys())
-    # Stack: shape (n_strategies, n_paths)
-    stacked = np.vstack([results[name] for name in names])
-    # argmax over strategies
+    stacked = np.vstack([results[name] for name in names])  # (n_strategies, n_paths)
     winners = np.argmax(stacked, axis=0)
     win_counts = {names[i]: float((winners == i).mean()) for i in range(len(names))}
     return pd.Series(win_counts, name="win_probability")
